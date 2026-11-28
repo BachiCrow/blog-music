@@ -1,2 +1,126 @@
 
+/* ==============================
+   BLINKIES GALLERY
+   Windows XP + Frutiger Aero
+============================== */
+
+#blinkies-window {
+
+    width: 100%;
+    box-sizing: border-box;
+
+    background: #ECE9D8;
+
+    border: 2px solid #003C9E;
+
+    box-shadow:
+        inset 1px 1px 0 #FFFFFF,
+        inset -1px -1px 0 #7F9DB9,
+        2px 2px 4px rgba(0,0,0,0.15);
+
+    overflow: hidden;
+
+}
+
+/* ==============================
+   TITLE BAR
+============================== */
+
+#blinkies-window .blinkies-titlebar {
+
+    background: linear-gradient(
+        to bottom,
+        #3A93F5 0%,
+        #2675D9 45%,
+        #1555B8 100%
+    );
+
+    padding: 6px 8px;
+
+    color: #FFFFFF;
+
+    font-family: Tahoma, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.35);
+
+    border-bottom: 1px solid #003C9E;
+
+}
+
+/* ==============================
+   CONTENT AREA
+============================== */
+
+#blinkies-window .blinkies-content {
+
+    padding: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #DFF6FF 0%,
+        #B9E8F8 50%,
+        #EAFBFF 100%
+    );
+
+}
+
+/* ==============================
+   BLINKIES GRID
+============================== */
+
+#blinkies-window .blinkies-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+
+    justify-items: center;
+    align-items: center;
+
+}
+
+/* ==============================
+   BLINKIES
+============================== */
+
+#blinkies-window .blinkies-grid img {
+
+    display: block;
+
+    width: 100%;
+    max-width: 150px;
+
+    height: auto;
+
+    object-fit: contain;
+
+    border: 1px solid rgba(255,255,255,0.8);
+
+    box-shadow:
+        0 1px 3px rgba(80,140,180,0.25);
+
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+#blinkies-window .blinkies-footer {
+
+    margin-top: 10px;
+
+    text-align: center;
+
+    color: #5594B5;
+
+    font-size: 11px;
+
+    text-shadow:
+        0 1px 1px #FFFFFF;
+
+}
 
