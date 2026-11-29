@@ -1,1 +1,70 @@
+.about-chat {
+    width: 100%;
+    max-width: 500px;
+    margin: 30px auto;
+    position: relative;
+}
 
+/* Pestaña superior */
+
+.about-tab {
+    display: inline-block;
+    padding: 15px 35px;
+    margin-bottom: 10px;
+
+    background: linear-gradient(
+        to bottom,
+        #B7E779,
+        #7FBF20 60%,
+        #91CB2D
+    );
+
+    border: 2px solid #75A839;
+    border-radius: 35px;
+
+    color: #111;
+    font-weight: bold;
+    font-size: 25px;
+
+    box-shadow:
+        inset 1px 2px 3px #D9F7B6,
+        3px 4px 8px #888;
+}
+
+/* Cuerpo del mensaje */
+
+.about-message {
+
+    background: linear-gradient(
+        to bottom,
+        #B8E77A,
+        #80BC1F 65%,
+        #9ACD24
+    );
+
+    border: 2px solid #75A839;
+    border-radius: 30px;
+
+    padding: 25px;
+
+    box-shadow:
+        inset 1px 2px 4px #D9F7B6,
+        4px 5px 10px #888;
+
+    color: #111;
+}
+
+/* Encabezado */
+
+.about-header {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* Texto */
+
+.about-text {
+    font-size: 17px;
+    line-height: 1.8;
+}
