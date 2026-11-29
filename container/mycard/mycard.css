@@ -1,70 +1,331 @@
+
+/* ================================
+   MINI CHAT - SOBRE MI
+   Estilo retro 2000s
+================================ */
+
+/* Contenedor general */
+
 .about-chat {
+
     width: 100%;
     max-width: 500px;
-    margin: 30px auto;
-    position: relative;
+
+    margin: 25px auto;
+
+    font-family: Tahoma, Verdana, Arial, sans-serif;
+
+    color: #111;
+
 }
 
-/* Pestaña superior */
+
+/* ================================
+   PESTAÑA SOBRE MI
+================================ */
 
 .about-tab {
+
     display: inline-block;
-    padding: 15px 35px;
-    margin-bottom: 10px;
+
+    position: relative;
+
+    padding: 12px 35px;
+
+    margin-bottom: 12px;
+
+    font-size: 25px;
+    font-weight: bold;
 
     background: linear-gradient(
         to bottom,
-        #B7E779,
-        #7FBF20 60%,
-        #91CB2D
+        #D4F5A2 0%,
+        #A8DF48 30%,
+        #80BF20 75%,
+        #9ACD32 100%
     );
 
-    border: 2px solid #75A839;
+    border: 2px solid #79A93C;
+
     border-radius: 35px;
 
-    color: #111;
-    font-weight: bold;
-    font-size: 25px;
-
     box-shadow:
-        inset 1px 2px 3px #D9F7B6,
-        3px 4px 8px #888;
+
+        inset 1px 2px 3px #E9FFC8,
+        inset -2px -3px 5px #70A82B,
+        3px 4px 7px rgba(0,0,0,0.25);
+
 }
 
-/* Cuerpo del mensaje */
 
-.about-message {
+/* Pequeña cola de la pestaña */
+
+.about-tab::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: -7px;
+    left: 8px;
+
+    width: 22px;
+    height: 12px;
+
+    background: #91C92D;
+
+    transform: skew(-35deg);
+
+    border-radius: 0 0 5px 5px;
+
+}
+
+
+/* ================================
+   VENTANA DEL CHAT
+================================ */
+
+.about-window {
+
+    position: relative;
+
+    padding: 20px;
 
     background: linear-gradient(
         to bottom,
-        #B8E77A,
-        #80BC1F 65%,
-        #9ACD24
+        #D5F5A1 0%,
+        #A8DD46 25%,
+        #83BF21 70%,
+        #9BCD27 100%
     );
 
-    border: 2px solid #75A839;
+    border: 2px solid #76A63A;
+
     border-radius: 30px;
 
-    padding: 25px;
+    box-shadow:
+
+        inset 1px 2px 4px #E9FFC8,
+        inset -2px -3px 5px #6EA629,
+        4px 5px 10px rgba(0,0,0,0.30);
+
+}
+
+
+/* ================================
+   PERFIL
+================================ */
+
+.about-profile {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 20px;
+
+}
+
+
+/* Avatar */
+
+.about-avatar {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    background: linear-gradient(
+        to bottom,
+        #F5FFD9,
+        #C9E99A
+    );
+
+    border: 2px solid #78A83A;
+
+    border-radius: 15px;
 
     box-shadow:
-        inset 1px 2px 4px #D9F7B6,
-        4px 5px 10px #888;
 
-    color: #111;
+        inset 1px 2px 3px #FFF,
+        2px 2px 4px rgba(0,0,0,0.20);
+
+    font-size: 25px;
+
 }
 
-/* Encabezado */
 
-.about-header {
-    font-size: 23px;
+/* Información del perfil */
+
+.about-info {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+}
+
+
+/* Nickname */
+
+.about-nickname {
+
+    font-size: 21px;
+
     font-weight: bold;
-    margin-bottom: 15px;
+
 }
 
-/* Texto */
 
-.about-text {
-    font-size: 17px;
-    line-height: 1.8;
+/* Estado */
+
+.about-status {
+
+    font-size: 12px;
+
+    color: #35551C;
+
+}
+
+
+/* ================================
+   CONVERSACION
+================================ */
+
+.about-conversation {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+
+/* Burbujas */
+
+.about-bubble {
+
+    padding: 12px 15px;
+
+    max-width: 85%;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+    border: 1px solid #83B44A;
+
+    border-radius: 18px;
+
+    box-shadow:
+
+        inset 1px 1px 2px rgba(255,255,255,0.7),
+        1px 2px 4px rgba(0,0,0,0.12);
+
+}
+
+
+/* Mensajes recibidos */
+
+.about-bubble-in {
+
+    align-self: flex-start;
+
+    background: linear-gradient(
+        to bottom,
+        #E5F8C9,
+        #CBEA9D
+    );
+
+    border-bottom-left-radius: 6px;
+
+}
+
+
+/* Mensajes enviados */
+
+.about-bubble-out {
+
+    align-self: flex-end;
+
+    background: linear-gradient(
+        to bottom,
+        #F1FFD9,
+        #D7F0AE
+    );
+
+    border-bottom-right-radius: 6px;
+
+}
+
+
+/* ================================
+   PIE DE LA VENTANA
+================================ */
+
+.about-footer {
+
+    margin-top: 20px;
+
+    padding-top: 10px;
+
+    border-top: 1px solid rgba(91,133,38,0.45);
+
+    font-size: 12px;
+
+    color: #426326;
+
+    text-align: right;
+
+}
+
+
+/* ================================
+   ADAPTACION MOVIL
+================================ */
+
+@media (max-width: 480px) {
+
+    .about-chat {
+
+        max-width: 100%;
+
+    }
+
+    .about-tab {
+
+        font-size: 22px;
+
+        padding: 10px 28px;
+
+    }
+
+    .about-window {
+
+        padding: 16px;
+
+        border-radius: 24px;
+
+    }
+
+    .about-bubble {
+
+        font-size: 14px;
+
+        max-width: 92%;
+
+    }
+
 }
