@@ -290,6 +290,14 @@
    THUMBNAIL AREA
 ================================ */
 
+/* Ocultar área de miniaturas */
+
+#retro-gallery .gallery-thumbnails {
+
+    display: none;
+
+}
+
 #retro-gallery .gallery-thumbnails {
 
     height: 100px;
