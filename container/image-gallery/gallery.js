@@ -9,11 +9,11 @@
 
 const GALLERY_IMAGES = [
 
-    "https://bachicrow.github.io/blog-music/image-gallery/images/photo01.jpg",
+    "https://bachicrow.github.io/blog-music/container/image-gallery/images/9itr4tg.gif",
 
-    "https://bachicrow.github.io/blog-music/image-gallery/images/photo02.jpg",
+    "https://bachicrow.github.io/blog-music/container/image-gallery/images/ii7yfd44f.gif",
 
-    "https://bachicrow.github.io/blog-music/image-gallery/images/photo03.jpg"
+    "https://bachicrow.github.io/blog-music/container/image-gallery/images/jbigui.gif"
 
 ];
 
