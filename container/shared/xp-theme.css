@@ -1,30 +1,38 @@
 
 /* ========================================
    WINDOWS XP - TEMA COMPARTIDO
-   Versión 1.0
+   Versión 1.1
    ======================================== */
 
 :root {
 
-    /* Colores */
+    /* COLORES */
+
     --xp-blue: #0055E5;
     --xp-blue-dark: #003EA6;
+
     --xp-bg: #ECE9D8;
     --xp-panel: #F7F6F2;
+
     --xp-shadow: #808080;
     --xp-light: #FFFFFF;
 
-    /* Barra de título */
-    --xp-title-height: 30px;
-
-    /* Bordes */
     --xp-border: 2px solid #003C9E;
 
-    /* Sombras */
+    /* DIMENSIONES */
+
+    --xp-title-height: 30px;
+
+    --xp-control-width: 25px;
+    --xp-control-height: 22px;
+
+    /* SOMBRAS */
+
     --xp-window-shadow:
         3px 3px 5px rgba(0,0,0,0.25);
 
-    /* Tipografía */
+    /* TIPOGRAFÍA */
+
     --xp-font: Tahoma, Arial, sans-serif;
 }
 
@@ -36,6 +44,8 @@
 .xp-window {
 
     box-sizing: border-box;
+
+    width: 100%;
 
     background: var(--xp-bg);
 
@@ -66,6 +76,8 @@
 
     justify-content: space-between;
 
+    gap: 6px;
+
     padding: 3px 4px 3px 8px;
 
     background: linear-gradient(
@@ -81,7 +93,9 @@
 }
 
 
-/* Título e icono */
+/* ========================================
+   3. TÍTULO E ICONO
+   ======================================== */
 
 .xp-title {
 
@@ -90,6 +104,8 @@
     align-items: center;
 
     gap: 6px;
+
+    flex: 1;
 
     min-width: 0;
 
@@ -106,7 +122,7 @@
 }
 
 
-/* Icono de la ventana */
+/* Icono de imagen */
 
 .xp-icon {
 
@@ -121,8 +137,27 @@
 }
 
 
+/* Icono decorativo */
+
+.xp-icon-text {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    font-size: 15px;
+
+    line-height: 1;
+
+}
+
+
 /* ========================================
-   3. CONTROLES DE VENTANA
+   4. CONTROLES DE VENTANA
    ======================================== */
 
 .xp-controls {
@@ -144,15 +179,17 @@
 
     box-sizing: border-box;
 
-    width: 25px;
+    width: var(--xp-control-width);
 
-    height: 22px;
+    height: var(--xp-control-height);
 
     display: flex;
 
     align-items: center;
 
     justify-content: center;
+
+    flex-shrink: 0;
 
     padding: 0;
 
@@ -183,12 +220,17 @@
         inset 1px 1px 0 rgba(255,255,255,0.8),
         1px 1px 2px rgba(0,0,0,0.25);
 
+    transition:
+        filter 0.12s ease,
+        background 0.12s ease,
+        box-shadow 0.12s ease;
+
 }
 
 
 /* Hover */
 
-.xp-control-button:hover {
+.xp-control-button:hover:not(:disabled) {
 
     filter: brightness(1.12);
 
@@ -197,7 +239,7 @@
 
 /* Presionado */
 
-.xp-control-button:active {
+.xp-control-button:active:not(:disabled) {
 
     background: #A7BBD2;
 
@@ -227,7 +269,7 @@
 
 /* Hover cerrar */
 
-.xp-control-close:hover {
+.xp-control-close:hover:not(:disabled) {
 
     background: linear-gradient(
         to bottom,
@@ -240,7 +282,7 @@
 
 
 /* ========================================
-   4. CONTENIDO DE LA VENTANA
+   5. CONTENIDO DE VENTANA
    ======================================== */
 
 .xp-content {
@@ -255,7 +297,7 @@
 
 
 /* ========================================
-   5. BOTONES DE CONTENIDO
+   6. BOTONES DE CONTENIDO
    ======================================== */
 
 .xp-action-button {
@@ -289,12 +331,16 @@
     box-shadow:
         inset 1px 1px 0 #F5F4F0;
 
+    transition:
+        background 0.12s ease,
+        box-shadow 0.12s ease;
+
 }
 
 
 /* Hover */
 
-.xp-action-button:hover {
+.xp-action-button:hover:not(:disabled) {
 
     background: #E5E2DA;
 
@@ -303,7 +349,7 @@
 
 /* Presionado */
 
-.xp-action-button:active {
+.xp-action-button:active:not(:disabled) {
 
     border-color:
         #808080
@@ -320,7 +366,48 @@
 
 
 /* ========================================
-   6. ACCESIBILIDAD
+   7. ESTADOS ESPECIALES
+   ======================================== */
+
+/* Botón seleccionado */
+
+.xp-action-button.is-selected,
+.xp-action-button[aria-pressed="true"] {
+
+    border-color:
+        #808080
+        #FFFFFF
+        #FFFFFF
+        #808080;
+
+    background: #C5C1B9;
+
+    box-shadow:
+        inset 1px 1px 2px rgba(0,0,0,0.25);
+
+}
+
+
+/* Botón deshabilitado */
+
+.xp-action-button:disabled,
+.xp-control-button:disabled,
+.xp-action-button.is-disabled,
+.xp-control-button.is-disabled {
+
+    color: #888888;
+
+    cursor: not-allowed;
+
+    filter: none;
+
+    opacity: 0.65;
+
+}
+
+
+/* ========================================
+   8. ACCESIBILIDAD
    ======================================== */
 
 .xp-window button:focus-visible {
@@ -331,3 +418,64 @@
 
 }
 
+
+/* ========================================
+   9. ADAPTACIÓN A PANTALLAS PEQUEÑAS
+   ======================================== */
+
+.xp-titlebar,
+.xp-controls,
+.xp-title {
+
+    min-width: 0;
+
+}
+
+
+@media (max-width: 250px) {
+
+    .xp-title {
+
+        font-size: 12px;
+
+    }
+
+    .xp-titlebar {
+
+        gap: 3px;
+
+        padding-left: 5px;
+
+    }
+
+    .xp-controls {
+
+        gap: 2px;
+
+    }
+
+    .xp-control-button {
+
+        width: 22px;
+
+        height: 21px;
+
+    }
+
+}
+
+
+/* ========================================
+   10. MOVIMIENTO REDUCIDO
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .xp-control-button,
+    .xp-action-button {
+
+        transition: none;
+
+    }
+
+}
