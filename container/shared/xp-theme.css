@@ -1,1 +1,333 @@
 
+/* ========================================
+   WINDOWS XP - TEMA COMPARTIDO
+   Versión 1.0
+   ======================================== */
+
+:root {
+
+    /* Colores */
+    --xp-blue: #0055E5;
+    --xp-blue-dark: #003EA6;
+    --xp-bg: #ECE9D8;
+    --xp-panel: #F7F6F2;
+    --xp-shadow: #808080;
+    --xp-light: #FFFFFF;
+
+    /* Barra de título */
+    --xp-title-height: 30px;
+
+    /* Bordes */
+    --xp-border: 2px solid #003C9E;
+
+    /* Sombras */
+    --xp-window-shadow:
+        3px 3px 5px rgba(0,0,0,0.25);
+
+    /* Tipografía */
+    --xp-font: Tahoma, Arial, sans-serif;
+}
+
+
+/* ========================================
+   1. VENTANA PRINCIPAL
+   ======================================== */
+
+.xp-window {
+
+    box-sizing: border-box;
+
+    background: var(--xp-bg);
+
+    border: var(--xp-border);
+
+    box-shadow: var(--xp-window-shadow);
+
+    font-family: var(--xp-font);
+
+    overflow: hidden;
+
+}
+
+
+/* ========================================
+   2. BARRA DE TÍTULO
+   ======================================== */
+
+.xp-titlebar {
+
+    box-sizing: border-box;
+
+    min-height: var(--xp-title-height);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 3px 4px 3px 8px;
+
+    background: linear-gradient(
+        to bottom,
+        #3C91FF 0%,
+        #0066EE 12%,
+        #0055D4 50%,
+        #003DB5 100%
+    );
+
+    color: white;
+
+}
+
+
+/* Título e icono */
+
+.xp-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    min-width: 0;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+}
+
+
+/* Icono de la ventana */
+
+.xp-icon {
+
+    width: 16px;
+
+    height: 16px;
+
+    object-fit: contain;
+
+    flex-shrink: 0;
+
+}
+
+
+/* ========================================
+   3. CONTROLES DE VENTANA
+   ======================================== */
+
+.xp-controls {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 3px;
+
+    flex-shrink: 0;
+
+}
+
+
+/* Botón individual */
+
+.xp-control-button {
+
+    box-sizing: border-box;
+
+    width: 25px;
+
+    height: 22px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 0;
+
+    border: 1px solid #FFFFFF;
+
+    border-radius: 2px;
+
+    background: linear-gradient(
+        to bottom,
+        #FFFFFF 0%,
+        #DCEBFA 35%,
+        #A5C8ED 100%
+    );
+
+    color: #102C50;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-shadow:
+        inset 1px 1px 0 rgba(255,255,255,0.8),
+        1px 1px 2px rgba(0,0,0,0.25);
+
+}
+
+
+/* Hover */
+
+.xp-control-button:hover {
+
+    filter: brightness(1.12);
+
+}
+
+
+/* Presionado */
+
+.xp-control-button:active {
+
+    background: #A7BBD2;
+
+    box-shadow:
+        inset 1px 1px 2px rgba(0,0,0,0.35);
+
+}
+
+
+/* Botón cerrar */
+
+.xp-control-close {
+
+    background: linear-gradient(
+        to bottom,
+        #FFB4A4 0%,
+        #F15B43 45%,
+        #D72D20 100%
+    );
+
+    color: white;
+
+    border-color: #FFE0D8;
+
+}
+
+
+/* Hover cerrar */
+
+.xp-control-close:hover {
+
+    background: linear-gradient(
+        to bottom,
+        #FFCEBF,
+        #FF765B,
+        #E53B2A
+    );
+
+}
+
+
+/* ========================================
+   4. CONTENIDO DE LA VENTANA
+   ======================================== */
+
+.xp-content {
+
+    box-sizing: border-box;
+
+    background: var(--xp-panel);
+
+    color: #222222;
+
+}
+
+
+/* ========================================
+   5. BOTONES DE CONTENIDO
+   ======================================== */
+
+.xp-action-button {
+
+    box-sizing: border-box;
+
+    min-height: 34px;
+
+    padding: 5px 14px;
+
+    border: 2px solid;
+
+    border-color:
+        #FFFFFF
+        #808080
+        #808080
+        #FFFFFF;
+
+    background: #D4D0C8;
+
+    color: #000000;
+
+    font-family: var(--xp-font);
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        inset 1px 1px 0 #F5F4F0;
+
+}
+
+
+/* Hover */
+
+.xp-action-button:hover {
+
+    background: #E5E2DA;
+
+}
+
+
+/* Presionado */
+
+.xp-action-button:active {
+
+    border-color:
+        #808080
+        #FFFFFF
+        #FFFFFF
+        #808080;
+
+    background: #C5C1B9;
+
+    box-shadow:
+        inset 1px 1px 2px rgba(0,0,0,0.2);
+
+}
+
+
+/* ========================================
+   6. ACCESIBILIDAD
+   ======================================== */
+
+.xp-window button:focus-visible {
+
+    outline: 1px dotted #000000;
+
+    outline-offset: -4px;
+
+}
+
