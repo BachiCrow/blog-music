@@ -1,390 +1,264 @@
-/*==================================================
-=            CALENDARIO XP v2.0 - ETAPA 1
-==================================================*/
 
-:root{
+/* ==========================================
+   CALENDARIO WINDOWS XP
+   Tema compartido
+========================================== */
 
-    --xp-blue:#0055E5;
-    --xp-blue-light:#2D8CFF;
-    --xp-blue-dark:#003C9E;
+/* Ventana principal */
 
-    --xp-window:#ECE9D8;
-    --xp-panel:#F7F6F2;
+#xp-calendar-window {
 
-    --xp-border-light:#FFFFFF;
-    --xp-border-dark:#7B7B7B;
+    width: 100%;
+    max-width: 300px;
 
-    --xp-status:#D6D3CE;
+    margin: auto;
 
-}
+    box-sizing: border-box;
 
-/*==================================================
-=            VENTANA PRINCIPAL
-==================================================*/
+    overflow: hidden;
 
-#xp-calendar-window{
-
-    width:100%;
-    max-width:300px;
-
-    margin:auto;
-
-    background:var(--xp-window);
-
-    border:2px solid var(--xp-blue-dark);
-
-    box-shadow:
-        inset 1px 1px 0 #8FB9FF,
-        inset -1px -1px 0 #1A347B,
-        2px 2px 6px rgba(0,0,0,.18);
-
-    overflow:hidden;
-
-    font-family:Tahoma, Verdana, sans-serif;
-
-    box-sizing:border-box;
+    font-family: Tahoma, Verdana, sans-serif;
 
 }
 
-/*==================================================
-=            BARRA SUPERIOR XP
-==================================================*/
 
-.xp-cal-titlebar{
+/* ==========================================
+   CUERPO DEL CALENDARIO
+========================================== */
 
-    height:30px;
+.xp-cal-body {
 
-    background:
-    linear-gradient(
-        to bottom,
-        #4EA1FF 0%,
-        #2B86FF 35%,
-        #1368F5 70%,
-        #0055E5 100%
-    );
+    background: #F7F6F2;
 
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+    min-height: 250px;
 
-    padding:0 6px;
+    padding: 14px;
 
-    color:white;
+    box-shadow: inset 0 1px white;
 
-    box-shadow:
-        inset 0 1px rgba(255,255,255,.45),
-        inset 0 -1px rgba(0,40,120,.55);
+    box-sizing: border-box;
 
 }
 
-/*==================================================
-=            TÍTULO
-==================================================*/
 
-.xp-cal-title{
+/* ==========================================
+   BARRA DE ESTADO
+========================================== */
 
-    display:flex;
-    align-items:center;
-    gap:6px;
+.xp-cal-statusbar {
 
-    font-size:13px;
-    font-weight:bold;
+    min-height: 24px;
 
-    text-shadow:0 1px rgba(0,0,0,.25);
+    display: flex;
 
-}
+    align-items: center;
 
-.xp-cal-icon{
-    font-size:14px;
-}
+    padding: 0 8px;
 
-/*==================================================
-=            BOTONES XP
-==================================================*/
+    background: #D6D3CE;
 
-.xp-cal-window-buttons{
+    border-top: 1px solid white;
 
-    display:flex;
-    gap:3px;
+    color: #444;
+
+    font-size: 11px;
+
+    box-sizing: border-box;
 
 }
 
-.xp-cal-window-btn{
 
-    width:18px;
-    height:18px;
+/* ==========================================
+   ENCABEZADO DEL CALENDARIO
+========================================== */
 
-    display:flex;
-    align-items:center;
-    justify-content:center;
+.xp-cal-header {
 
-    background:
-        linear-gradient(#FFFFFF,#CDD9EE);
+    display: grid;
 
-    border-top:1px solid white;
-    border-left:1px solid white;
-    border-right:1px solid #51698C;
-    border-bottom:1px solid #51698C;
+    grid-template-columns: 36px 1fr 36px;
 
-    color:#28477C;
+    align-items: center;
 
-    font-size:11px;
-    line-height:1;
+    gap: 8px;
 
-    user-select:none;
+    margin-bottom: 14px;
 
 }
 
-.xp-cal-window-btn.close{
 
-    background:
-        linear-gradient(#FFA98C,#D94824);
+.xp-cal-header h2 {
 
-    color:white;
+    margin: 0;
 
-    border-right:1px solid #7D0000;
-    border-bottom:1px solid #7D0000;
+    text-align: center;
 
-}
+    color: #06398C;
 
-/*==================================================
-=            CUERPO DE LA VENTANA
-==================================================*/
+    font-size: 18px;
 
-.xp-cal-body{
+    font-weight: bold;
 
-    background:var(--xp-panel);
+    letter-spacing: .5px;
 
-    min-height:250px;
-
-    padding:14px;
-
-    box-shadow:
-        inset 0 1px white;
+    text-transform: uppercase;
 
 }
 
-/*==================================================
-=            BARRA DE ESTADO
-==================================================*/
 
-.xp-cal-statusbar{
+/* ==========================================
+   BOTONES DE CAMBIO DE MES
+========================================== */
 
-    height:24px;
+.xp-cal-header button {
 
-    display:flex;
-    align-items:center;
+    width: 32px;
 
-    padding:0 8px;
+    height: 28px;
 
-    background:var(--xp-status);
+    padding: 0;
 
-    border-top:1px solid white;
+    display: flex;
 
-    color:#444;
+    align-items: center;
 
-    font-size:11px;
+    justify-content: center;
 
-}
+    font-size: 0;
 
-/*==================================================
-=            ETAPA 2 - ENCABEZADO DEL CALENDARIO
-==================================================*/
+    cursor: pointer;
 
-.xp-cal-header{
-
-    display:grid;
-    grid-template-columns:36px 1fr 36px;
-
-    align-items:center;
-
-    gap:8px;
-
-    margin-bottom:14px;
+    box-sizing: border-box;
 
 }
 
-.xp-cal-header h2{
 
-    margin:0;
+#xpPrevMonth::before {
 
-    text-align:center;
+    content: "◀";
 
-    color:#06398C;
+    font-size: 14px;
 
-    font-size:18px;
-    font-weight:bold;
-
-    letter-spacing:.5px;
-
-    text-transform:uppercase;
+    color: #35538A;
 
 }
 
-/*==================================================
-=            BOTONES DE CAMBIO DE MES
-==================================================*/
 
-.xp-cal-header button{
+#xpNextMonth::before {
 
-    width:32px;
-    height:28px;
+    content: "▶";
 
-    background:linear-gradient(#FFFFFF,#D8D8D8);
+    font-size: 14px;
 
-    border-top:2px solid white;
-    border-left:2px solid white;
-    border-right:2px solid #808080;
-    border-bottom:2px solid #808080;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    cursor:pointer;
-
-    padding:0;
-
-    font-size:0;
+    color: #35538A;
 
 }
 
-#xpPrevMonth::before{
-    content:"◀";
-    font-size:14px;
-    color:#35538A;
-}
 
-#xpNextMonth::before{
-    content:"▶";
-    font-size:14px;
-    color:#35538A;
-}
+/* ==========================================
+   CUADRÍCULA PRINCIPAL
+========================================== */
 
-.xp-cal-header button:active{
+#xpCalendarGrid {
 
-    border-top:2px solid #808080;
-    border-left:2px solid #808080;
-    border-right:2px solid white;
-    border-bottom:2px solid white;
+    display: grid;
+
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    gap: 4px;
+
+    width: 100%;
 
 }
 
-/*==================================================
-=            CUADRÍCULA PRINCIPAL
-==================================================*/
 
-#xpCalendarGrid{
+/* ==========================================
+   DÍAS DE LA SEMANA
+========================================== */
 
-    display:grid;
-    grid-template-columns:repeat(7,1fr);
+.xp-cal-weekday {
 
-    gap:4px;
+    width: 100%;
 
-    width:100%;
+    height: 28px;
 
-}
+    aspect-ratio: auto;
 
-/*==================================================
-=            DÍAS DE LA SEMANA
-==================================================*/
+    display: flex;
 
-.xp-cal-weekday{
+    align-items: center;
 
-    display:flex;
-    align-items:center;
-    justify-content:center;
+    justify-content: center;
 
-    height:26px;
+    background: #ECE9D8;
 
-    background:#ECE9D8;
+    border: 1px solid #D0D0D0;
 
-    border:1px solid #D0D0D0;
+    color: #204D97;
 
-    color:#204D97;
+    font-size: 12px;
 
-    font-size:12px;
-    font-weight:bold;
+    font-weight: bold;
+
+    box-sizing: border-box;
 
 }
 
-/*==================================================
-=            CASILLAS DE LOS DÍAS
-==================================================*/
 
-.xp-cal-day{
+/* ==========================================
+   CASILLAS DE LOS DÍAS
+========================================== */
 
-    aspect-ratio:1/1;
+.xp-cal-day {
 
-    display:flex;
-    align-items:center;
-    justify-content:center;
+    width: 100%;
 
-    background:#FCFCFC;
+    aspect-ratio: 1 / 1;
 
-    border:1px solid #E1E1E1;
+    display: flex;
 
-    color:#222;
+    align-items: center;
 
-    font-size:14px;
+    justify-content: center;
 
-    box-sizing:border-box;
+    background: #FCFCFC;
 
-    transition:background .15s ease;
+    border: 1px solid #E1E1E1;
 
-}
+    color: #222;
 
-.xp-cal-day:hover{
+    font-size: 14px;
 
-    background:#EAF2FF;
+    box-sizing: border-box;
 
-    border-color:#7FA9FF;
+    transition: background .15s ease;
 
 }
 
-/* Días del mes anterior/siguiente */
-.xp-cal-day.other-month{
 
-    color:#A4A4A4;
+.xp-cal-day:hover {
 
-}
+    background: #EAF2FF;
 
-/*==================================================
-=            AJUSTES ETAPA 2.5
-==================================================*/
-
-#xpCalendarGrid{
-    display:grid;
-    grid-template-columns:repeat(7,minmax(0,1fr));
-    gap:4px;
-}
-
-.xp-cal-day,
-.xp-cal-weekday{
-
-    width:100%;
-    aspect-ratio:1/1;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    box-sizing:border-box;
+    border-color: #7FA9FF;
 
 }
 
-.xp-cal-weekday{
 
-    aspect-ratio:auto;
-    height:28px;
+/* Días del mes anterior o siguiente */
+
+.xp-cal-day.other-month {
+
+    color: #A4A4A4;
 
 }
 
-/*==================================================
-=            DÍA ACTUAL XP
-==================================================*/
 
-.xp-cal-day.today{
+/* ==========================================
+   DÍA ACTUAL
+========================================== */
+
+.xp-cal-day.today {
 
     background:
         linear-gradient(
@@ -394,11 +268,11 @@
             #0052E0 100%
         );
 
-    color:#FFFFFF;
+    color: #FFFFFF;
 
-    font-weight:bold;
+    font-weight: bold;
 
-    border:1px solid #FFFFFF;
+    border: 1px solid #FFFFFF;
 
     box-shadow:
         inset 1px 1px 0 rgba(255,255,255,.75),
@@ -406,3 +280,58 @@
 
 }
 
+
+/* ==========================================
+   DISEÑO RESPONSIVE
+========================================== */
+
+@media (max-width: 250px) {
+
+    .xp-cal-body {
+
+        padding: 9px;
+
+    }
+
+    .xp-cal-header {
+
+        gap: 4px;
+
+        grid-template-columns: 32px 1fr 32px;
+
+    }
+
+    .xp-cal-header h2 {
+
+        font-size: 15px;
+
+    }
+
+    #xpCalendarGrid {
+
+        gap: 3px;
+
+    }
+
+    .xp-cal-day {
+
+        font-size: 12px;
+
+    }
+
+}
+
+
+/* ==========================================
+   MOVIMIENTO REDUCIDO
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .xp-cal-day {
+
+        transition: none;
+
+    }
+
+}
